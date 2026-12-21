@@ -4,9 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>OPTIC — Telco Data Observatory</title>
-<meta name="description" content="OPTIC, the Telco Data Observatory: a Windows desktop tool that opens roaming CDRs, charging records and signalling captures, matches them and finds billing anomalies. Offline, read-only by four layers. Free edition download, editions and site licence.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<meta name="description" content="OPTIC, the Telco Data Observatory: a Windows desktop tool that opens roaming CDRs, charging records and signalling captures, matches them and finds billing anomalies. Offline, read-only by five layers. Free edition download, editions and site licence.">
+<style>
+/* Fonts are served from this site (SIL OFL 1.1, see fonts/OFL-*.txt): no third-party request. */
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:500 700;font-display:swap;src:url(fonts/space-grotesk-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/jetbrains-mono-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+</style>
 <style>
 /* Layout: one dark observatory scroll; a lit hero, then quiet bands; amber marks the finding, mint marks "ok". */
 :root{
@@ -65,8 +69,9 @@ a{color:var(--blue)}
 .flow{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:stretch}
 @media (max-width:700px){.flow{grid-template-columns:1fr}.flow .arrow{transform:rotate(90deg);justify-self:center}}
 .arrow{font-size:40px;color:var(--amber);align-self:center;font-family:var(--display)}
-.layers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-@media (max-width:900px){.layers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.layers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+@media (max-width:1000px){.layers{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:700px){.layers{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.layers{grid-template-columns:1fr}}
 .layer{border-top:3px solid var(--blue);padding-top:12px}
 .layer b{display:block;font-family:var(--display);font-size:18px}
@@ -115,15 +120,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div>
       <p class="eyebrow">Telco Data Observatory · for operators</p>
       <h1>Every record. Every bit.<br>Nothing written back.</h1>
-      <p class="sub" style="margin-top:18px">OPTIC is a Windows desktop tool that opens the roaming CDRs, charging records and signalling captures your analysts already receive, lines them up on one timeline, and shows where the money or the session went wrong. Offline. Read-only by four layers. Yours.</p>
+      <p class="sub" style="margin-top:18px">OPTIC is a Windows desktop tool that opens the roaming CDRs, charging records and signalling captures your analysts already receive, lines them up on one timeline, and shows where the money or the session went wrong. Offline. Read-only by five layers. Yours.</p>
       <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px">
         <a class="btn primary" href="#contact">Request a pilot</a>
         <a class="btn ghost" href="https://github.com/ifinity-il/optic-site/releases/latest">Download the Free edition</a>
       </div>
       <div class="stats">
-        <div class="stat"><b>24</b><span>record formats and protocols</span></div>
-        <div class="stat"><b>6</b><span>SQL engines, read-only ×4</span></div>
-        <div class="stat"><b>4,800+</b><span>tests on every build</span></div>
+        <div class="stat"><b>14</b><span>file formats, plus the protocols inside pcap</span></div>
+        <div class="stat"><b>6</b><span>SQL engines, read-only ×5 (Team / Pro)</span></div>
+        <div class="stat"><b>5,000+</b><span>tests on every release build</span></div>
         <div class="stat"><b>0</b><span>bytes sent anywhere</span></div>
       </div>
     </div>
@@ -143,11 +148,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="flow" style="margin-top:28px">
       <div class="card"><h3>Today</h3><p>A viewer per format. A packet analyser that has no idea which subscriber it is looking at. A database client that can read the rated table and also drop it. A spreadsheet where the evidence drifts, by hand, every dispute.</p></div>
       <div class="arrow" aria-hidden="true">→</div>
-      <div class="card hot"><h3>With OPTIC</h3><p>Drop the files, point at the tables, press Match. The same subscriber, session or charging id lines up across every source; the anomalies are listed with the evidence rows; the report is one click, pseudonymised by default.</p></div>
+      <div class="card hot"><h3>With OPTIC</h3><p>Drop the files, point at the tables, press Match. The same subscriber, session or charging id lines up across every source; the anomalies are listed with the evidence rows. In Team / Pro the dispute report is pseudonymised by default.</p></div>
     </div>
     <div class="grid g4" style="margin-top:40px">
-      <div class="card"><p class="eyebrow" style="margin:0">Open anything</p><h3>Every record, every protocol</h3><p>TAP3, RAP, NRTRDE · 3GPP TS 32.298 CDRs incl. 5G · charging EDRs · pcap: Diameter, GTP, PFCP, Nchf, MAP/CAP · IPDR, NetFlow/IPFIX · any text, code, archive or hex. A file is never refused.</p><div class="chips"><span class="pill">TAP3</span><span class="pill">RAP</span><span class="pill">NRTRDE</span><span class="pill">32.298</span><span class="pill">Nchf</span><span class="pill">MAP/CAP</span></div></div>
-      <div class="card"><p class="eyebrow" style="margin:0">See it</p><h3>Match and find</h3><p>One timeline for files and tables. Link by IMSI, MSISDN, charging id, IP, time. Detectors for overcharge, missing CDR, duplicate billing, quota loops, steering, clock skew. Fourteen insight views.</p></div>
+      <div class="card"><p class="eyebrow" style="margin:0">Open anything</p><h3>Every record, every protocol</h3><p>TAP3, RAP, NRTRDE · 3GPP TS 32.298 CDRs incl. 5G · charging EDRs (one built-in layout; others through a column spec) · pcap: Diameter, GTP, PFCP, Nchf, MAP/CAP · IPDR, NetFlow/IPFIX · any text, code, archive or hex. A file is never refused.</p><div class="chips"><span class="pill">TAP3</span><span class="pill">RAP</span><span class="pill">NRTRDE</span><span class="pill">32.298</span><span class="pill">Nchf</span><span class="pill">MAP/CAP</span></div></div>
+      <div class="card"><p class="eyebrow" style="margin:0">See it</p><h3>Match and find</h3><p>One timeline for files and tables. Link by IMSI, MSISDN, charging id, IP, time. Detectors for overcharge, missing CDR, duplicate billing, quota loops, steering, clock skew. Sixteen insight views.</p></div>
       <div class="card"><p class="eyebrow" style="margin:0">Query safely</p><h3>Six engines, no write path</h3><p>Oracle, PostgreSQL, MySQL, SQL Server, SQLite, ClickHouse. An editor that expands SELECT *, lints joins and explains a statement in plain words. A connect wizard with eight checks and fixes in words.</p></div>
       <div class="card"><p class="eyebrow" style="margin:0">Prove it</p><h3>Cases, reports, playbooks</h3><p>Investigations saved with their sources and evidence. Dispute, reconciliation, session-trace and attestation reports. Record how you did it; the next analyst replays it. A Lab with synthetic worlds for training.</p></div>
     </div>
@@ -157,17 +162,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section class="band alt" id="trust">
   <div class="wrap">
     <p class="eyebrow">For IT and security</p>
-    <h2>Read-only by four independent layers. No data leaves the PC.</h2>
+    <h2>Read-only by five independent layers. No data leaves the PC.</h2>
     <div class="layers" style="margin-top:28px">
-      <div class="layer"><b>1 · Account</b><p>Privileges probed at connect; a red badge if the account could write; policy can refuse it.</p></div>
-      <div class="layer"><b>2 · Session</b><p>Server-side read-only transaction mode on every connection.</p></div>
-      <div class="layer"><b>3 · SQL gate</b><p>Every statement parsed; only a single SELECT is regenerated and sent. 905 shapes × 16 input paths tested on every build.</p></div>
-      <div class="layer"><b>4 · Code</b><p>No write API exists in the program, proven by test and by two independent reviews.</p></div>
+      <div class="layer"><b>1 · Account</b><p>Privileges probed at connect; a warning badge if the account could write; policy can refuse it.</p></div>
+      <div class="layer"><b>2 · Session</b><p>Server-side read-only mode where the engine has one (Oracle, PostgreSQL, MySQL, SQLite, ClickHouse); the badge says when only the gate applies.</p></div>
+      <div class="layer"><b>3 · SQL gate</b><p>Every statement parsed; only a single SELECT is regenerated and sent. 905 shapes × 18 input paths tested on every build.</p></div>
+      <div class="layer"><b>4 · Code</b><p>The database code has no write API, proven by test and by two outside code reviews.</p></div>
+      <div class="layer"><b>5 · Evidence</b><p>Every statement sent is logged; 593 destructive statements are refused on every build.</p></div>
     </div>
     <div class="grid g3" style="margin-top:28px">
       <div class="card"><h3>Nothing phones home</h3><p>No telemetry, no update check, no cloud. The only connections are the ones your analyst opens. A test proves importing everything and decoding every sample opens no socket.</p></div>
-      <div class="card"><h3>One signed installer, no admin</h3><p>Per-user install, ~30 MB, all libraries bundled. Signed and timestamped with the IFINITY-IL LTD publisher certificate; install the certificate once by Group Policy and an AppLocker publisher rule covers every version.</p></div>
-      <div class="card"><h3>The paperwork comes out of the app</h3><p>Help → Health runs every bundled library against built-in simulators. The attestation report prints the four layers, the tests and the build hash. Third-party notices and the licence ship beside the exe.</p></div>
+      <div class="card"><h3>One signed installer, no admin</h3><p>Per-user install, ~30 MB, all libraries bundled. Signed and timestamped with the IFINITY-IL LTD publisher certificate. It is self-issued: until IT installs it once (Group Policy), Windows shows "Unknown publisher" and SmartScreen may warn; after that an AppLocker publisher rule covers every version.</p></div>
+      <div class="card"><h3>The paperwork comes out of the app</h3><p>Help → Health runs every bundled library against built-in simulators. The attestation report (Team / Pro) prints the five layers, the tests and the build hash. Third-party notices and the licence ship beside the exe.</p></div>
     </div>
   </div>
 </section>
@@ -197,7 +203,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <h2>Start free. Pay when the team does.</h2>
     <div class="grid g3" style="margin-top:28px;align-items:stretch">
       <div class="card tier"><h3>Free</h3><div class="price">$0</div><ul><li>Every file format and protocol</li><li>Match up to three file sources</li><li>Core detectors, insight views, cases</li><li>Lab scenarios, Ask, playbook player</li><li>OPTIC Free Use Terms</li></ul><a class="btn ghost" href="https://github.com/ifinity-il/optic-site/releases/latest" style="margin-top:auto">Download</a></div>
-      <div class="card tier hot"><h3>Team / Pro</h3><div class="price">$490<small> / user / year</small></div><ul><li>Everything in Free, no Match limit</li><li>Databases: six engines, wizard, editor</li><li>Live capture, team folder</li><li>Playbook recorder, reports, bundles</li><li>Project door, Compare, supervised runs</li><li>Lab tier 2: worlds, disguise a case, benches</li><li>Notebook and every report template</li><li>Priority support with response times</li></ul><a class="btn primary" href="#contact" style="margin-top:auto">Ask for a pilot</a></div>
+      <div class="card tier hot"><h3>Team / Pro</h3><div class="price">$490<small> / user / year</small></div><ul><li>Everything in Free, no Match limit</li><li>Databases: six engines, wizard, editor</li><li>Live capture, team folder</li><li>Playbook recorder, reports, bundles</li><li>Project door, Compare</li><li>Lab tier 2: worlds, disguise a case, benches</li><li>Notebook and every report template</li><li>Priority support with response times</li></ul><a class="btn primary" href="#contact" style="margin-top:auto">Ask for a pilot</a></div>
       <div class="card tier"><h3>Site licence</h3><div class="price">Ask<small> · annual, per site</small></div><ul><li>Team / Pro for every analyst at the site</li><li>Unlimited users and installations</li><li>Contract only: no keys, no activation</li><li>Security pack, escrow optional</li><li>60-day pilot first</li></ul><a class="btn ghost" href="#contact" style="margin-top:auto">Talk to us</a></div>
     </div>
     <p class="note" style="margin-top:14px">Free is a separate build that does not contain the paid code. Team / Pro is licensed by contract.</p>
@@ -230,7 +236,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="wrap">
     <span>OPTIC · Telco Data Observatory · IFINITY-IL LTD · Israel</span>
     <span>Observatory for Packets, Telecom records, Inspection &amp; Correlation</span>
-    <span>This page sets no cookies and tracks nothing.</span>
+    <span>This page sets no cookies, loads nothing from other sites and tracks nothing. The pilot form is sent through Formspree.</span>
   </div>
 </footer>
 
