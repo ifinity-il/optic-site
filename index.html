@@ -172,7 +172,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     </div>
     <div class="grid g3" style="margin-top:28px">
       <div class="card"><h3>Nothing phones home</h3><p>No telemetry, no update check, no cloud. The only connections are the ones your analyst opens. A test proves importing everything and decoding every sample opens no socket.</p></div>
-      <div class="card"><h3>One signed installer, no admin</h3><p>Per-user install, ~30 MB, all libraries bundled. Signed and timestamped with the IFINITY-IL LTD publisher certificate. It is self-issued: until IT installs it once (Group Policy), Windows shows "Unknown publisher" and SmartScreen may warn; after that an AppLocker publisher rule covers every version.</p></div>
+      <div class="card"><h3>One signed installer, no admin</h3><p>Per-user install, ~30 MB, all libraries bundled. Signed and timestamped by IFINITY-IL LTD through Microsoft Artifact Signing: the certificate is publicly trusted, so Windows shows IFINITY-IL LTD as the verified publisher and there is nothing to install. An AppLocker or WDAC rule on the publisher name covers every version. The self-issued certificate that versions 3.0 to 3.3.0 needed can be removed.</p></div>
       <div class="card"><h3>The paperwork comes out of the app</h3><p>Help → Health runs every bundled library against built-in simulators. The attestation report (Team / Pro) prints the five layers, the tests and the build hash. Third-party notices and the licence ship beside the exe.</p></div>
     </div>
   </div>
