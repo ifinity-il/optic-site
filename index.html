@@ -167,7 +167,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div class="layer"><b>1 · Account</b><p>Privileges probed at connect; a warning badge if the account could write; policy can refuse it.</p></div>
       <div class="layer"><b>2 · Session</b><p>Server-side read-only mode where the engine has one (Oracle, PostgreSQL, MySQL, SQLite, ClickHouse); the badge says when only the gate applies.</p></div>
       <div class="layer"><b>3 · SQL gate</b><p>Every statement parsed; only a single SELECT is regenerated and sent. 905 shapes × 18 input paths tested on every build.</p></div>
-      <div class="layer"><b>4 · Code</b><p>The database code has no write API, proven by test and by two outside code reviews.</p></div>
+      <div class="layer"><b>4 · Code</b><p>The database code has no write API: proven by tests on every build and checked by two AI code reviews (December 2026).</p></div>
       <div class="layer"><b>5 · Evidence</b><p>Every statement sent is logged; 593 destructive statements are refused on every build.</p></div>
     </div>
     <div class="grid g3" style="margin-top:28px">
